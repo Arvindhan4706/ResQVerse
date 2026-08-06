@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+websockets
+sqlalchemy==2.0.*
+geoalchemy2
+psycopg2
+pydantic
+pydantic-settings
+firebase-admin
+openai
+google-generativeai
+sentence-transformers
+networkx
