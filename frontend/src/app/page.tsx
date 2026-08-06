@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ShieldAlert, Activity, Home, Building2, ChevronRight } from 'lucide-react';
+import { ShieldAlert, Activity, Home, Building2, ChevronRight, Shield } from 'lucide-react';
 
 export default function LandingPage() {
   return (
@@ -75,11 +75,28 @@ export default function LandingPage() {
             Manage real-time evacuee intake and supply inventory tracking.
           </p>
         </Link>
+
+        <Link href="/admin" className="glass-card glass-card-hover p-8 group relative overflow-hidden md:col-span-2">
+          <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity transform group-hover:scale-110 text-purple-500">
+            <Shield size={120} />
+          </div>
+          <Shield className="text-purple-400 mb-4" size={32} />
+          <h2 className="text-2xl font-bold text-slate-100 mb-2 flex items-center gap-2">
+            Admin Panel <ChevronRight className="opacity-0 group-hover:opacity-100 transition-opacity text-purple-400" size={20} />
+          </h2>
+          <p className="text-slate-400 text-sm">
+            System-wide audit logs, resource fleet management, and incident reporting dashboard.
+          </p>
+        </Link>
       </div>
 
-      <div className="mt-16 z-10">
+      <div className="mt-16 z-10 flex items-center gap-6">
         <Link href="/login" className="text-slate-400 hover:text-slate-200 transition-colors text-sm font-medium">
           Secure Authority Login
+        </Link>
+        <span className="text-slate-700">·</span>
+        <Link href="/admin" className="text-slate-400 hover:text-slate-200 transition-colors text-sm font-medium">
+          Admin Panel
         </Link>
       </div>
     </div>

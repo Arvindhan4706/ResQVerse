@@ -35,3 +35,38 @@ export const updateShelter = async (id: string, capacity: number, occupied: numb
   const response = await api.put(`/shelter/${id}`, { capacity, occupied });
   return response.data;
 };
+
+export const getDashboardStats = async () => {
+  const response = await api.get('/dashboard/stats');
+  return response.data;
+};
+
+export const getResources = async () => {
+  const response = await api.get('/resources/');
+  return response.data;
+};
+
+export const assignResource = async (resourceId: string, incidentId: string) => {
+  const response = await api.put(`/resources/${resourceId}/assign`, { incident_id: incidentId });
+  return response.data;
+};
+
+export const releaseResource = async (resourceId: string) => {
+  const response = await api.put(`/resources/${resourceId}/release`);
+  return response.data;
+};
+
+export const getIncidentDetail = async (incidentId: string) => {
+  const response = await api.get(`/sos/${incidentId}`);
+  return response.data;
+};
+
+export const updateIncidentStatus = async (incidentId: string, status: string) => {
+  const response = await api.put(`/sos/${incidentId}/status`, { status });
+  return response.data;
+};
+
+export const getIncidentByIdPublic = async (incidentId: string) => {
+  const response = await api.get(`/sos/${incidentId}`);
+  return response.data;
+};
