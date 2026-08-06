@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from app.api import sos
+from app.api import sos, hospital, shelter
 
 app = FastAPI(
     title="ResQVerse AI",
@@ -17,6 +17,8 @@ app.add_middleware(
 )
 
 app.include_router(sos.router, prefix="/api/sos", tags=["sos"])
+app.include_router(hospital.router, prefix="/api/hospital", tags=["hospital"])
+app.include_router(shelter.router, prefix="/api/shelter", tags=["shelter"])
 
 @app.get("/")
 def read_root():
