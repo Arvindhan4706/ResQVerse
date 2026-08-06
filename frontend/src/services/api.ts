@@ -25,3 +25,13 @@ export const getIncidents = async () => {
   const response = await api.get('/sos/');
   return response.data;
 };
+
+export const updateHospital = async (id: string, capacity: number, occupied: number) => {
+  const response = await api.put(`/hospital/${id}`, { capacity, occupied });
+  return response.data;
+};
+
+export const updateShelter = async (id: string, capacity: number, occupied: number) => {
+  const response = await api.put(`/shelter/${id}`, { capacity, occupied });
+  return response.data;
+};
