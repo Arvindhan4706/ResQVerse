@@ -20,3 +20,8 @@ export const submitSOS = async (data: SOSRequest) => {
   const response = await api.post('/sos/', data);
   return response.data;
 };
+
+export const getIncidents = async () => {
+  const response = await api.get('/sos/');
+  return response.data;
+};

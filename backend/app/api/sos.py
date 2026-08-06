@@ -59,6 +59,14 @@ async def create_sos_request(sos: SOSCreate, db: Session = Depends(get_db)):
 
 @router.get("/")
 def get_sos_requests(db: Session = Depends(get_db)):
-    incidents = db.query(Incident).all()
-    # To return GeoJSON or coordinates, we need to extract from PostGIS
-    return [{"id": i.id, "description": i.description, "status": i.status} for i in incidents]
+    incidents = db.query(Incident).order_by(Incident.priority_score.desc()).all()
+    return [{
+        "id": i.id, 
+        "description": i.description, 
+        "status": i.status,
+        "lat": i.lat,
+        "lng": i.lng,
+        "priority_level": i.priority_level,
+        "priority_score": i.priority_score,
+        "created_at": i.created_at
+    } for i in incidents]
