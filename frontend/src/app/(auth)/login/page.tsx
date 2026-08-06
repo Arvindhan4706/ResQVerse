@@ -1,7 +1,31 @@
+"use client";
+
 import Link from 'next/link';
 import { Shield, Key } from 'lucide-react';
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { useAuthStore } from '@/store/authStore';
 
 export default function Login() {
+  const [clearanceId, setClearanceId] = useState('');
+  const [passcode, setPasscode] = useState('');
+  const login = useAuthStore((state) => state.login);
+  const router = useRouter();
+
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (clearanceId && passcode) {
+      // Mock authentication
+      login({
+        id: '123',
+        email: `${clearanceId}@resqverse.ai`,
+        name: clearanceId,
+        role: 'authority'
+      });
+      router.push('/');
+    }
+  };
+
   return (
     <div className="min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
       
@@ -18,11 +42,13 @@ export default function Login() {
         <h1 className="text-3xl font-bold text-center mb-2 text-white">Authority Access</h1>
         <p className="text-center text-slate-400 mb-8 font-light text-sm">Authenticate to enter the Command Center</p>
         
-        <form className="space-y-5">
+        <form className="space-y-5" onSubmit={handleLogin}>
           <div>
             <label className="block text-xs font-bold tracking-widest text-slate-500 uppercase mb-2">Clearance ID</label>
             <input 
               type="text" 
+              value={clearanceId}
+              onChange={(e) => setClearanceId(e.target.value)}
               className="w-full bg-slate-950/50 border-slate-700 rounded-lg border p-3.5 text-white focus:ring-blue-500 focus:border-blue-500 transition shadow-inner"
               placeholder="Enter your commander ID"
             />
@@ -31,14 +57,16 @@ export default function Login() {
             <label className="block text-xs font-bold tracking-widest text-slate-500 uppercase mb-2">Passcode</label>
             <div className="relative">
               <input 
-                type="password" 
+                type="password"
+                value={passcode}
+                onChange={(e) => setPasscode(e.target.value)}
                 className="w-full bg-slate-950/50 border-slate-700 rounded-lg border p-3.5 pl-10 text-white focus:ring-blue-500 focus:border-blue-500 transition shadow-inner"
                 placeholder="••••••••"
               />
               <Key size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
             </div>
           </div>
-          <button className="w-full bg-blue-600 hover:bg-blue-500 text-white py-3.5 rounded-lg font-bold tracking-wide transition shadow-[0_0_15px_rgba(37,99,235,0.4)] mt-4">
+          <button type="submit" className="w-full bg-blue-600 hover:bg-blue-500 text-white py-3.5 rounded-lg font-bold tracking-wide transition shadow-[0_0_15px_rgba(37,99,235,0.4)] mt-4">
             INITIATE SECURE HANDSHAKE
           </button>
         </form>
