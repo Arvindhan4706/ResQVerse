@@ -1,38 +1,85 @@
 import Link from 'next/link';
+import { ShieldAlert, Activity, Home, Building2, ChevronRight } from 'lucide-react';
 
-export default function Home() {
+export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center p-8 text-center">
-      <h1 className="text-5xl font-extrabold text-blue-900 mb-6">ResQVerse AI</h1>
-      <p className="text-xl text-gray-700 max-w-2xl mb-12">
-        Intelligent Disaster Response & Resource Coordination Platform
-      </p>
+    <div className="min-h-screen flex flex-col items-center justify-center p-8 relative overflow-hidden">
+      
+      {/* Decorative blurred background shapes */}
+      <div className="absolute top-20 left-20 w-72 h-72 bg-blue-600/20 rounded-full blur-[100px] -z-10 animate-pulse"></div>
+      <div className="absolute bottom-20 right-20 w-96 h-96 bg-red-600/10 rounded-full blur-[120px] -z-10 animate-pulse" style={{ animationDelay: '2s' }}></div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl">
-        <Link href="/citizen" className="p-6 bg-white rounded-xl shadow hover:shadow-lg transition">
-          <h2 className="text-2xl font-bold text-blue-600 mb-2">Citizen Portal</h2>
-          <p className="text-gray-600">Report emergencies and request rescue</p>
+      <div className="text-center mb-16 z-10">
+        <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full glass-panel text-sm font-medium text-blue-300 mb-6">
+          <span className="w-2 h-2 rounded-full bg-blue-400 animate-ping"></span>
+          Live Tactical Network Active
+        </div>
+        <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 neon-text-blue text-white">
+          ResQVerse <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">AI</span>
+        </h1>
+        <p className="text-xl text-slate-400 max-w-2xl mx-auto font-light">
+          Next-generation intelligent disaster response and resource coordination. Unifying citizens, commanders, and relief ops.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl w-full z-10">
+        
+        <Link href="/citizen" className="glass-card glass-card-hover p-8 group relative overflow-hidden">
+          <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity transform group-hover:scale-110">
+            <ShieldAlert size={120} />
+          </div>
+          <ShieldAlert className="text-blue-400 mb-4" size={32} />
+          <h2 className="text-2xl font-bold text-slate-100 mb-2 flex items-center gap-2">
+            Citizen Portal <ChevronRight className="opacity-0 group-hover:opacity-100 transition-opacity text-blue-400" size={20} />
+          </h2>
+          <p className="text-slate-400 text-sm">
+            Report emergencies instantly with precise GPS tracking and AI-powered priority routing.
+          </p>
         </Link>
         
-        <Link href="/authority" className="p-6 bg-white rounded-xl shadow hover:shadow-lg transition">
-          <h2 className="text-2xl font-bold text-red-600 mb-2">Command Center</h2>
-          <p className="text-gray-600">Authority dashboard for incident management</p>
+        <Link href="/authority" className="glass-card glass-card-hover p-8 group relative overflow-hidden border-t-red-500/30">
+          <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity transform group-hover:scale-110 text-red-500">
+            <Activity size={120} />
+          </div>
+          <Activity className="text-red-400 mb-4" size={32} />
+          <h2 className="text-2xl font-bold text-slate-100 mb-2 flex items-center gap-2">
+            Command Center <ChevronRight className="opacity-0 group-hover:opacity-100 transition-opacity text-red-400" size={20} />
+          </h2>
+          <p className="text-slate-400 text-sm">
+            Tactical live map and AI-prioritized incident feeds for disaster response authorities.
+          </p>
         </Link>
 
-        <Link href="/hospital" className="p-6 bg-white rounded-xl shadow hover:shadow-lg transition">
-          <h2 className="text-2xl font-bold text-green-600 mb-2">Hospitals</h2>
-          <p className="text-gray-600">Manage emergency bed capacity</p>
+        <Link href="/hospital" className="glass-card glass-card-hover p-8 group relative overflow-hidden">
+          <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity transform group-hover:scale-110 text-green-500">
+            <Building2 size={120} />
+          </div>
+          <Building2 className="text-green-400 mb-4" size={32} />
+          <h2 className="text-2xl font-bold text-slate-100 mb-2 flex items-center gap-2">
+            Hospitals <ChevronRight className="opacity-0 group-hover:opacity-100 transition-opacity text-green-400" size={20} />
+          </h2>
+          <p className="text-slate-400 text-sm">
+            Live synchronization of critical bed capacity and trauma resources.
+          </p>
         </Link>
 
-        <Link href="/shelter" className="p-6 bg-white rounded-xl shadow hover:shadow-lg transition">
-          <h2 className="text-2xl font-bold text-purple-600 mb-2">Shelters</h2>
-          <p className="text-gray-600">Track shelter occupancy and resources</p>
+        <Link href="/shelter" className="glass-card glass-card-hover p-8 group relative overflow-hidden">
+          <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity transform group-hover:scale-110 text-purple-500">
+            <Home size={120} />
+          </div>
+          <Home className="text-purple-400 mb-4" size={32} />
+          <h2 className="text-2xl font-bold text-slate-100 mb-2 flex items-center gap-2">
+            Shelters <ChevronRight className="opacity-0 group-hover:opacity-100 transition-opacity text-purple-400" size={20} />
+          </h2>
+          <p className="text-slate-400 text-sm">
+            Manage real-time evacuee intake and supply inventory tracking.
+          </p>
         </Link>
       </div>
 
-      <div className="mt-12">
-        <Link href="/login" className="text-blue-500 hover:underline">
-          Login / Register
+      <div className="mt-16 z-10">
+        <Link href="/login" className="text-slate-400 hover:text-slate-200 transition-colors text-sm font-medium">
+          Secure Authority Login
         </Link>
       </div>
     </div>

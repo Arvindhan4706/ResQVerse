@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { updateHospital } from '@/services/api';
-import { Activity, Plus, Minus, Save } from 'lucide-react';
+import { Activity, Plus, Minus, Save, Zap } from 'lucide-react';
 
 export default function HospitalDashboard() {
   const hospitalId = 'mock_hosp_123'; // Mocked ID for MVP
@@ -26,77 +26,84 @@ export default function HospitalDashboard() {
   const isCritical = percentage >= 90;
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col items-center py-12 px-4">
-      <div className="bg-white p-8 rounded-xl shadow-lg max-w-lg w-full border">
-        <div className="flex items-center gap-3 mb-6 text-green-600">
-          <Activity size={32} />
-          <h1 className="text-2xl font-bold">Hospital Dashboard</h1>
+    <div className="min-h-screen flex flex-col items-center justify-center py-12 px-4 relative overflow-hidden">
+      
+      {/* Glow Effects */}
+      <div className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full blur-[120px] -z-10 transition-colors duration-1000 ${isCritical ? 'bg-red-600/20' : 'bg-green-500/10'}`}></div>
+
+      <div className={`glass-panel p-8 md:p-10 rounded-2xl max-w-lg w-full border transition-colors duration-500 ${isCritical ? 'border-red-500/40 shadow-[0_0_30px_rgba(239,68,68,0.15)]' : 'border-green-500/20'}`}>
+        <div className={`flex items-center gap-3 mb-4 ${isCritical ? 'text-red-500' : 'text-green-400'}`}>
+          <Activity size={32} className="drop-shadow-[0_0_10px_currentColor]" />
+          <h1 className="text-3xl font-bold tracking-tight text-white">Hospital Terminal</h1>
         </div>
 
-        <p className="text-gray-600 mb-8">
-          Manage your emergency bed capacity. This data is synced in real-time with the Command Center.
+        <p className="text-slate-400 mb-8 font-light text-sm">
+          Live sync to Command Center active. Update trauma and emergency bed capacity below.
         </p>
 
         <div className="space-y-6">
-          <div className="bg-gray-50 p-4 rounded-lg border">
-            <h3 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-4">Total Bed Capacity</h3>
-            <div className="flex items-center justify-between">
+          <div className="bg-slate-900/50 p-5 rounded-xl border border-slate-700/50 relative overflow-hidden">
+            <h3 className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-4">Total Bed Capacity</h3>
+            <div className="flex items-center justify-between z-10 relative">
               <button 
                 onClick={() => setCapacity(Math.max(1, capacity - 1))}
-                className="p-2 bg-white border shadow-sm rounded-full hover:bg-gray-100"
+                className="p-3 bg-slate-800 text-slate-300 border border-slate-600 rounded-full hover:bg-slate-700 hover:text-white transition active:scale-95"
               >
                 <Minus size={20} />
               </button>
-              <span className="text-4xl font-bold text-gray-800">{capacity}</span>
+              <span className="text-5xl font-extrabold text-white font-mono">{capacity}</span>
               <button 
                 onClick={() => setCapacity(capacity + 1)}
-                className="p-2 bg-white border shadow-sm rounded-full hover:bg-gray-100"
+                className="p-3 bg-slate-800 text-slate-300 border border-slate-600 rounded-full hover:bg-slate-700 hover:text-white transition active:scale-95"
               >
                 <Plus size={20} />
               </button>
             </div>
           </div>
 
-          <div className="bg-gray-50 p-4 rounded-lg border">
-            <h3 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-4">Occupied Beds</h3>
-            <div className="flex items-center justify-between">
+          <div className={`bg-slate-900/50 p-5 rounded-xl border relative overflow-hidden transition-colors duration-500 ${isCritical ? 'border-red-500/50 bg-red-950/20' : 'border-slate-700/50'}`}>
+            <h3 className={`text-xs font-bold uppercase tracking-widest mb-4 ${isCritical ? 'text-red-400' : 'text-slate-500'}`}>Occupied Beds</h3>
+            <div className="flex items-center justify-between z-10 relative">
               <button 
                 onClick={() => setOccupied(Math.max(0, occupied - 1))}
-                className="p-2 bg-white border shadow-sm rounded-full hover:bg-gray-100"
+                className="p-3 bg-slate-800 text-slate-300 border border-slate-600 rounded-full hover:bg-slate-700 hover:text-white transition active:scale-95"
               >
                 <Minus size={20} />
               </button>
-              <span className="text-4xl font-bold text-blue-600">{occupied}</span>
+              <span className={`text-5xl font-extrabold font-mono ${isCritical ? 'text-red-400 drop-shadow-[0_0_15px_rgba(239,68,68,0.8)]' : 'text-blue-400 drop-shadow-[0_0_15px_rgba(59,130,246,0.5)]'}`}>{occupied}</span>
               <button 
                 onClick={() => setOccupied(Math.min(capacity, occupied + 1))}
-                className="p-2 bg-white border shadow-sm rounded-full hover:bg-gray-100"
+                className="p-3 bg-slate-800 text-slate-300 border border-slate-600 rounded-full hover:bg-slate-700 hover:text-white transition active:scale-95"
               >
                 <Plus size={20} />
               </button>
             </div>
           </div>
 
-          <div>
-            <div className="flex justify-between mb-1 text-sm font-medium">
-              <span>Occupancy Rate</span>
-              <span className={isCritical ? "text-red-500" : "text-green-500"}>{percentage}%</span>
+          <div className="pt-2">
+            <div className="flex justify-between mb-2 text-sm font-medium">
+              <span className="text-slate-300 tracking-wider text-xs">NETWORK OCCUPANCY</span>
+              <span className={`font-mono ${isCritical ? "text-red-400" : "text-green-400"}`}>{percentage}%</span>
             </div>
-            <div className="w-full bg-gray-200 rounded-full h-2.5">
+            <div className="w-full bg-slate-800 rounded-full h-3 border border-slate-700 overflow-hidden">
               <div 
-                className={`h-2.5 rounded-full ${isCritical ? "bg-red-500" : "bg-green-500"}`} 
+                className={`h-full rounded-full transition-all duration-700 ease-out ${isCritical ? "bg-red-500 shadow-[0_0_10px_#ef4444]" : "bg-green-500 shadow-[0_0_10px_#22c55e]"}`} 
                 style={{ width: `${percentage}%` }}
               ></div>
             </div>
-            {isCritical && <p className="text-xs text-red-500 mt-2 font-bold">Warning: Capacity Critical</p>}
+            {isCritical && <p className="text-xs text-red-400 mt-3 font-bold flex items-center gap-1 animate-pulse"><Zap size={14}/> SYSTEM WARNING: CAPACITY CRITICAL</p>}
           </div>
 
           <button 
             onClick={handleSave}
             disabled={status === 'saving'}
-            className="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg font-bold flex justify-center items-center gap-2 transition"
+            className={`w-full py-4 rounded-xl font-bold text-sm tracking-wider flex justify-center items-center gap-2 transition-all mt-4
+              ${status === 'saving' ? 'bg-slate-700 text-slate-400' 
+                : status === 'saved' ? 'bg-green-600 text-white shadow-[0_0_20px_rgba(34,197,94,0.4)]' 
+                : 'bg-blue-600 hover:bg-blue-500 text-white shadow-[0_0_15px_rgba(37,99,235,0.3)] hover:shadow-[0_0_25px_rgba(37,99,235,0.5)] hover:-translate-y-0.5'}`}
           >
-            <Save size={20} />
-            {status === 'saving' ? 'Saving...' : status === 'saved' ? 'Saved Successfully!' : 'Sync with Command Center'}
+            <Save size={18} />
+            {status === 'saving' ? 'UPLOADING...' : status === 'saved' ? 'SYNC SUCCESSFUL' : 'SYNC TO COMMAND CENTER'}
           </button>
         </div>
       </div>

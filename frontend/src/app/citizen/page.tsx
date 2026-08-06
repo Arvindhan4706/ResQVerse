@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { submitSOS } from '@/services/api';
-import { Camera, Mic, MapPin, AlertTriangle } from 'lucide-react';
+import { Camera, Mic, MapPin, AlertTriangle, CheckCircle } from 'lucide-react';
 
 export default function CitizenPortal() {
   const [description, setDescription] = useState('');
@@ -40,8 +40,6 @@ export default function CitizenPortal() {
 
     setStatus('submitting');
     try {
-      // In a real implementation, we would upload imageFile and voiceFile to Firebase Storage
-      // and get back the media_urls. For now, we mock it.
       const mockMediaUrls = [];
       if (imageFile) mockMediaUrls.push('mock_image_url');
       if (voiceFile) mockMediaUrls.push('mock_voice_url');
@@ -62,20 +60,20 @@ export default function CitizenPortal() {
 
   if (status === 'success') {
     return (
-      <div className="min-h-screen bg-gray-50 p-8 flex flex-col items-center justify-center">
-        <div className="bg-white p-8 rounded-xl shadow-lg max-w-md w-full text-center">
-          <div className="text-green-500 mb-4 flex justify-center">
-            <AlertTriangle size={64} className="text-green-500" />
+      <div className="min-h-screen flex flex-col items-center justify-center p-8">
+        <div className="glass-panel p-10 rounded-2xl max-w-md w-full text-center border-green-500/30">
+          <div className="text-green-400 mb-6 flex justify-center">
+            <CheckCircle size={80} className="drop-shadow-[0_0_15px_rgba(74,222,128,0.5)]" />
           </div>
-          <h2 className="text-2xl font-bold text-gray-800 mb-2">SOS Received</h2>
-          <p className="text-gray-600 mb-6">Your emergency has been registered. Rescue teams are being dispatched.</p>
-          <div className="bg-gray-100 p-4 rounded text-left mb-6">
-            <p className="text-sm text-gray-500">Incident ID</p>
-            <p className="font-mono text-xs">{incidentId}</p>
+          <h2 className="text-3xl font-bold text-white mb-2">SOS Received</h2>
+          <p className="text-slate-400 mb-8 font-light">Your emergency has been registered in the tactical network. Rescue teams are being dispatched.</p>
+          <div className="bg-slate-950/50 p-4 rounded-lg text-left mb-8 border border-slate-700/50">
+            <p className="text-sm text-slate-500 mb-1">Incident Tracking ID</p>
+            <p className="font-mono text-lg text-green-400">{incidentId}</p>
           </div>
           <button 
             onClick={() => setStatus('idle')}
-            className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700"
+            className="w-full bg-slate-800 text-white py-3 rounded-lg hover:bg-slate-700 transition font-medium"
           >
             Submit Another Report
           </button>
@@ -85,22 +83,26 @@ export default function CitizenPortal() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 p-4 md:p-8 flex flex-col items-center">
-      <div className="bg-white p-6 md:p-8 rounded-xl shadow-lg max-w-md w-full">
-        <div className="flex items-center gap-3 mb-6 text-red-600">
-          <AlertTriangle size={32} />
-          <h1 className="text-2xl font-bold">Emergency SOS</h1>
+    <div className="min-h-screen flex flex-col items-center justify-center p-4 md:p-8">
+      <div className="glass-panel p-6 md:p-10 rounded-2xl max-w-md w-full relative overflow-hidden">
+        
+        {/* Glow behind the panel */}
+        <div className="absolute top-0 right-0 w-32 h-32 bg-red-600/20 rounded-full blur-[60px] pointer-events-none"></div>
+
+        <div className="flex items-center gap-3 mb-8 text-red-500">
+          <AlertTriangle size={32} className="drop-shadow-[0_0_10px_rgba(239,68,68,0.8)]" />
+          <h1 className="text-3xl font-bold neon-text-red text-white tracking-tight">Emergency SOS</h1>
         </div>
         
         {status === 'error' && (
-          <div className="bg-red-100 text-red-700 p-3 rounded mb-4 text-sm">
+          <div className="bg-red-950/50 border border-red-500/50 text-red-200 p-4 rounded-lg mb-6 text-sm">
             {errorMsg}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-6">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-slate-300 mb-2">
               What is the emergency?
             </label>
             <textarea 
@@ -108,38 +110,39 @@ export default function CitizenPortal() {
               rows={4}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full border-gray-300 rounded-md shadow-sm border p-3 focus:ring-red-500 focus:border-red-500"
+              className="w-full bg-slate-950/50 border-slate-700 rounded-lg border p-4 text-white focus:ring-red-500 focus:border-red-500 placeholder-slate-600 transition"
               placeholder="E.g. Flood water entered house. 2 elderly people trapped. Need immediate rescue."
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-slate-300 mb-2">
               Your Location (Required)
             </label>
             <div className="flex items-center gap-2">
               <button 
                 type="button"
                 onClick={getLocation}
-                className="flex items-center justify-center gap-2 bg-gray-100 text-gray-700 px-4 py-2 rounded border hover:bg-gray-200 transition flex-1"
+                className="flex items-center justify-center gap-2 bg-slate-800/80 text-white px-4 py-3 rounded-lg border border-slate-600 hover:bg-slate-700 transition flex-1 font-medium"
               >
-                <MapPin size={20} />
-                {location ? "Location Captured" : "Get GPS Location"}
+                <MapPin size={20} className={location ? "text-green-400" : "text-blue-400"} />
+                {location ? "GPS Captured" : "Get GPS Location"}
               </button>
             </div>
             {location && (
-              <p className="text-xs text-green-600 mt-2 font-mono">
+              <p className="text-xs text-green-400 mt-2 font-mono flex items-center gap-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span>
                 Lat: {location.lat.toFixed(4)}, Lng: {location.lng.toFixed(4)}
               </p>
             )}
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-slate-300 mb-2">
               Attach Media (Optional)
             </label>
             <div className="flex gap-4">
-              <label className="flex flex-col items-center justify-center flex-1 border-2 border-dashed border-gray-300 rounded-lg p-4 hover:bg-gray-50 transition text-gray-500 cursor-pointer">
+              <label className="flex flex-col items-center justify-center flex-1 border-2 border-dashed border-slate-700 bg-slate-900/30 rounded-lg p-5 hover:bg-slate-800/50 transition text-slate-400 cursor-pointer group">
                 <input 
                   type="file" 
                   accept="image/*" 
@@ -150,10 +153,10 @@ export default function CitizenPortal() {
                     }
                   }}
                 />
-                <Camera size={24} className={imageFile ? "text-green-500 mb-2" : "mb-2"} />
-                <span className="text-xs text-center">{imageFile ? imageFile.name : "Photo"}</span>
+                <Camera size={28} className={`mb-2 transition ${imageFile ? "text-green-400" : "group-hover:text-blue-400"}`} />
+                <span className="text-xs font-medium text-center">{imageFile ? imageFile.name : "Photo"}</span>
               </label>
-              <label className="flex flex-col items-center justify-center flex-1 border-2 border-dashed border-gray-300 rounded-lg p-4 hover:bg-gray-50 transition text-gray-500 cursor-pointer">
+              <label className="flex flex-col items-center justify-center flex-1 border-2 border-dashed border-slate-700 bg-slate-900/30 rounded-lg p-5 hover:bg-slate-800/50 transition text-slate-400 cursor-pointer group">
                 <input 
                   type="file" 
                   accept="audio/*" 
@@ -164,8 +167,8 @@ export default function CitizenPortal() {
                     }
                   }}
                 />
-                <Mic size={24} className={voiceFile ? "text-green-500 mb-2" : "mb-2"} />
-                <span className="text-xs text-center">{voiceFile ? voiceFile.name : "Voice"}</span>
+                <Mic size={28} className={`mb-2 transition ${voiceFile ? "text-green-400" : "group-hover:text-blue-400"}`} />
+                <span className="text-xs font-medium text-center">{voiceFile ? voiceFile.name : "Voice"}</span>
               </label>
             </div>
           </div>
@@ -173,10 +176,12 @@ export default function CitizenPortal() {
           <button 
             type="submit"
             disabled={status === 'submitting' || !location}
-            className={`w-full text-white py-3 rounded-lg font-bold text-lg transition flex justify-center items-center gap-2
-              ${status === 'submitting' || !location ? 'bg-red-400 cursor-not-allowed' : 'bg-red-600 hover:bg-red-700'}`}
+            className={`w-full text-white py-4 rounded-xl font-bold text-lg transition-all duration-300 flex justify-center items-center gap-2 mt-4
+              ${status === 'submitting' || !location 
+                ? 'bg-slate-700 cursor-not-allowed opacity-50' 
+                : 'bg-red-600 hover:bg-red-500 hover:scale-[1.02] shadow-[0_0_20px_rgba(239,68,68,0.4)] hover:shadow-[0_0_30px_rgba(239,68,68,0.6)]'}`}
           >
-            {status === 'submitting' ? 'Sending...' : 'SEND SOS NOW'}
+            {status === 'submitting' ? 'Transmitting to Network...' : 'SEND SOS NOW'}
           </button>
         </form>
       </div>
